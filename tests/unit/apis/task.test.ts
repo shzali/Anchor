@@ -95,10 +95,6 @@ describe("creating a task", () => {
     expect(response.status).toBe(400)
   })
 
-  // test("returns a 400 Bad Request status code if categoryId holds an id for a category that is non-existent", async () => {
-
-  // })
-
   test("returns a 201 Created status code if the task is created", async () => {
     const date = new Date()
 
@@ -131,3 +127,5 @@ describe("creating a task", () => {
     expect(response.status).toBe(201)
   })
 })
+
+describe("updating a task", () => {})

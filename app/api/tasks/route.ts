@@ -40,7 +40,7 @@ export const POST = async (req: Request) => {
     return Response.json(data, { status: 201 })
   } catch (err) {
     console.error(err)
-    return Response.json({ status: 500 })
+    return Response.json("", { status: 500 })
   }
 }
 

@@ -136,8 +136,6 @@ describe("get data for specific date", () => {
     })
 
     expect(response.status).toBe(500)
-    // expect(await response.json()).sta
   })
 })
 
-// describe("create and/or update data for specific date", () => {})
