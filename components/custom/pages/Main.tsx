@@ -367,6 +367,18 @@ const Main = () => {
     // }
   }
 
+  const deleteTask = async (taskId: string) => {
+    try {
+      const res = await axios.delete(`/api/tasks/${taskId}`)
+      if (res.status === 200) {
+        const newTasks = tasks.filter((task) => task.id !== taskId)
+        setTasks(newTasks)
+      }
+    } catch (err) {
+      console.error(err)
+    }
+  }
+
   const changeDate = async (date: Date) => {
     setDate(date)
     getDayData()
@@ -426,9 +438,9 @@ const Main = () => {
                             description: task.description,
                             status: task.status,
                           }}
-                          category={category.id}
                           changeTaskStatus={changeTaskStatus}
                           setIsEditDialogOpen={setIsEditDialogOpen}
+                          deleteTask={deleteTask}
                           // setTaskInput={setTaskInput}
                         />
                       )
