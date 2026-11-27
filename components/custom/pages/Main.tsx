@@ -193,8 +193,10 @@ const Main = () => {
   }
 
   const changeTaskStatus = (taskId: string) => {
+    let t
     const newTasks = [...tasks].map((task) => {
       if (task.id === taskId) {
+        t = task
         if (task.status === "PENDING") {
           task.status = "COMPLETE"
         } else if (task.status === "COMPLETE") {
@@ -219,12 +221,15 @@ const Main = () => {
     }
 
     // Debouncing - only update task's status in database if 1.5 seconds passed without changing it
+    // Will come back to this later
 
-    if (isTimerOn.current) {
-      clearTimeout(timer.current)
+    if (t) {
+      if (isTimerOn.current) {
+        clearTimeout(timer.current)
+      }
+      isTimerOn.current = true
+      timer.current = setTimeout(() => updateTaskDB(t), 1500)
     }
-    isTimerOn.current = true
-    timer.current = setTimeout(bulkUpdateTasksDB, 1500)
   }
 
   const bulkUpdateTasksDB = async () => {
@@ -309,46 +314,15 @@ const Main = () => {
       })
       setTasks(updatedTasks)
       setIsEditDialogOpen(false)
-
-      try {
-        const res = await axios.put(`/api/tasks/${t.id}`, t)
-      } catch (err) {
-        console.error(err)
-      }
+      updateTaskDB(t)
     }
   }
 
-  const updateTaskOld = (t: ITask) => {
-    console.log("update task called")
-    console.log(t)
-    if (t.categoryId !== "" && t.description !== "") {
-      console.log("1")
-      const newPlanner = [...planner].map((category) => {
-        console.log("2")
-        console.log("category:")
-        console.log(category)
-        console.log("categoryID")
-        console.log(t.categoryId)
-        if (category.id === t.categoryId) {
-          console.log("--- 3 ---")
-          return {
-            ...category,
-            tasks: category.tasks.map((task) => {
-              console.log("!!!!!")
-              console.log(t)
-              console.log(task)
-              if (task.id === t.id) {
-                console.log("--- 4 ---")
-                return { ...task, description: t.description }
-              }
-              return task
-            }),
-          }
-        }
-        return category
-      })
-      setPlanner(newPlanner)
-      setIsEditDialogOpen(false)
+  const updateTaskDB = async (task: ITask) => {
+    try {
+      const res = await axios.put(`/api/tasks/${task.id}`, task)
+    } catch (err) {
+      console.error(err)
     }
   }
 

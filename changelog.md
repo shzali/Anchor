@@ -1,6 +1,8 @@
 ### 27th November 2026
 
 - Can edit the description of a task, which will persist
+- Can delete a task, which will persist
+- Fixed bug where changing status of task would not save to DB
 - Made changes to the visuals of adding categories (unfinished)
 
 ### 17th October 2026

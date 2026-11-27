@@ -13,10 +13,11 @@ export const PUT = async (
       },
       data: {
         description: body.description,
+        status: body.status,
       },
     })
-    console.log(taskId)
-    console.log(body)
+    console.log("OK")
+    return Response.json({ msg: "OK" }, { status: 200 })
   } catch (err) {
     console.error(err)
     return Response.json(err, { status: 500 })
