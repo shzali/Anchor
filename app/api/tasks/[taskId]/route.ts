@@ -1,5 +1,28 @@
 import { prisma } from "@/client"
 
+export const PUT = async (
+  req: Request,
+  { params }: { params: Promise<{ taskId: string }> }
+) => {
+  try {
+    const taskId = (await params).taskId
+    const body = await req.json()
+    await prisma.task.update({
+      where: {
+        id: taskId,
+      },
+      data: {
+        description: body.description,
+      },
+    })
+    console.log(taskId)
+    console.log(body)
+  } catch (err) {
+    console.error(err)
+    return Response.json(err, { status: 500 })
+  }
+}
+
 export const DELETE = async (
   req: Request,
   { params }: { params: Promise<{ taskId: string }> }

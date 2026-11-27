@@ -33,6 +33,7 @@ const Main = () => {
     categoryId: "",
     taskId: "",
     description: "",
+    status: "PENDING",
   })
   const [isNewDialogOpen, setIsNewDialogOpen] = useState(false)
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
@@ -298,15 +299,47 @@ const Main = () => {
   //   }
   // }
 
-  const updateTask = () => {
-    if (taskInput.categoryId !== "" && taskInput.description !== "") {
+  const updateTask = async (t: ITask) => {
+    if (t.categoryId !== "" && t.description !== "") {
+      const updatedTasks = tasks.map((task) => {
+        if (t.id == task.id) {
+          return t
+        }
+        return task
+      })
+      setTasks(updatedTasks)
+      setIsEditDialogOpen(false)
+
+      try {
+        const res = await axios.put(`/api/tasks/${t.id}`, t)
+      } catch (err) {
+        console.error(err)
+      }
+    }
+  }
+
+  const updateTaskOld = (t: ITask) => {
+    console.log("update task called")
+    console.log(t)
+    if (t.categoryId !== "" && t.description !== "") {
+      console.log("1")
       const newPlanner = [...planner].map((category) => {
-        if (category.id === taskInput.categoryId) {
+        console.log("2")
+        console.log("category:")
+        console.log(category)
+        console.log("categoryID")
+        console.log(t.categoryId)
+        if (category.id === t.categoryId) {
+          console.log("--- 3 ---")
           return {
             ...category,
             tasks: category.tasks.map((task) => {
-              if (task.id === taskInput.taskId) {
-                return { ...task, description: taskInput.description }
+              console.log("!!!!!")
+              console.log(t)
+              console.log(task)
+              if (task.id === t.id) {
+                console.log("--- 4 ---")
+                return { ...task, description: t.description }
               }
               return task
             }),
@@ -400,6 +433,13 @@ const Main = () => {
           // taskInput={taskInput}
           allCategories={allCategories}
         />
+        <EditTaskDialog
+          isEditDialogOpen={isEditDialogOpen}
+          setIsEditDialogOpen={setIsEditDialogOpen}
+          taskInput={taskInput}
+          setTaskInput={setTaskInput}
+          updateTask={updateTask}
+        />
         {/* <EditTaskDialog
           isEditDialogOpen={isEditDialogOpen}
           setIsEditDialogOpen={setIsEditDialogOpen}
@@ -428,6 +468,8 @@ const Main = () => {
                 <p className="text-2xl">{category.name}</p>
                 <div className="mt-5 flex flex-col gap-4">
                   {tasks.map((task) => {
+                    console.log("gyu")
+                    console.log(task)
                     if (task.categoryId === category.id) {
                       // return <p key={task.id}>{task.description}</p>
                       return (
@@ -437,11 +479,12 @@ const Main = () => {
                             id: task.id,
                             description: task.description,
                             status: task.status,
+                            categoryId: task.categoryId,
                           }}
                           changeTaskStatus={changeTaskStatus}
                           setIsEditDialogOpen={setIsEditDialogOpen}
                           deleteTask={deleteTask}
-                          // setTaskInput={setTaskInput}
+                          setTaskInput={setTaskInput}
                         />
                       )
                     }

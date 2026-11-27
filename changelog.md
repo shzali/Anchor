@@ -1,3 +1,8 @@
+### 27th November 2026
+
+- Can edit the description of a task, which will persist
+- Made changes to the visuals of adding categories (unfinished)
+
 ### 17th October 2026
 
 - Removed the double-click functionality for changing a task's status, replaced it with simply clicking on the status badge.

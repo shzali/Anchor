@@ -1,5 +1,7 @@
 ### Features
 
+- Edit tasks
+- Delete tasks
 - Tidy up 'New Category' dialog - should be able to scroll vertically if many categories present
 
 ### General

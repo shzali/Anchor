@@ -32,7 +32,8 @@ const Task = ({
 }: Props) => {
   const [isHovered, setIsHovered] = useState(false)
   const [isDeleteTaskDialogOpen, setIsDeleteTaskDialogOpen] = useState(false)
-
+  console.log("TASK")
+  console.log(task)
   return (
     <>
       <Card
@@ -52,7 +53,14 @@ const Task = ({
             <div>
               {isHovered && (
                 <div className="flex gap-1">
-                  <Button size="xs" variant="ghost">
+                  <Button
+                    size="xs"
+                    variant="ghost"
+                    onClick={() => {
+                      setIsEditDialogOpen(true)
+                      setTaskInput(task)
+                    }}
+                  >
                     Edit
                   </Button>
                   <Button

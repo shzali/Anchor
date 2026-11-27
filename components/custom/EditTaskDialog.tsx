@@ -43,21 +43,24 @@ const EditTaskDialog = ({
               }
             />
           </Field>
-          <Button
-            onClick={() => {
-              updateTask()
-            }}
-          >
-            Update
-          </Button>
-          <Button
-            onClick={() => {
-              setIsEditDialogOpen(false)
-              setTaskInput({ categoryId: "", description: "", taskId: "" })
-            }}
-          >
-            Cancel
-          </Button>
+          <div className="flex gap-3">
+            <Button
+              onClick={() => {
+                updateTask(taskInput)
+              }}
+            >
+              Update
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setIsEditDialogOpen(false)
+                setTaskInput({ categoryId: "", description: "", taskId: "" })
+              }}
+            >
+              Cancel
+            </Button>
+          </div>
         </FieldGroup>
       </DialogContent>
     </Dialog>
