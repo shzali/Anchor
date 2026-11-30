@@ -176,6 +176,11 @@ const Main = () => {
     }
   }
 
+  console.log("CATEGORIES")
+  console.log(categories)
+  console.log("ALL CATEGORIES")
+  console.log(allCategories)
+
   useEffect(() => {
     getDayData()
   }, [])
@@ -340,6 +345,35 @@ const Main = () => {
     }
   }
 
+  // Add already-created categories to the day
+  const addCategories = async (selectedCategories: CategoryDB[]) => {
+    selectedCategories = selectedCategories.map((cat) => ({
+      ...cat,
+      isAdded: true,
+    }))
+    setCategories(selectedCategories)
+
+    const allUpdatedCategories = allCategories.map((cat) => {
+      const included = selectedCategories.some((c) => c.id === cat.id)
+      if (included) {
+        return { ...cat, isAdded: true }
+      } else {
+        return { ...cat, isAdded: false }
+      }
+    })
+
+    setAllCategories(allUpdatedCategories)
+
+    try {
+      const res = await axios.put(`/api/categories`, {
+        categories: selectedCategories,
+        date,
+      })
+    } catch (err) {
+      console.error(err)
+    }
+  }
+
   // Simply adds an existing category to a page. Not involved in creating a category.
   const addCategory = async (categoryId: string, categoryName: string) => {
     // Put a check to only do this if the category has not already been added
@@ -427,6 +461,7 @@ const Main = () => {
           categories={allCategories}
           createCategory={createCategory}
           addCategory={addCategory}
+          addCategories={addCategories}
         />
         <Button
           className="self-start"

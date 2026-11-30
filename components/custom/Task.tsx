@@ -32,8 +32,6 @@ const Task = ({
 }: Props) => {
   const [isHovered, setIsHovered] = useState(false)
   const [isDeleteTaskDialogOpen, setIsDeleteTaskDialogOpen] = useState(false)
-  console.log("TASK")
-  console.log(task)
   return (
     <>
       <Card

@@ -1,3 +1,8 @@
+### 30th November 2026
+
+- A combobox is used to add categories (removing categories not yet implemented).
+- Adding a category will persist in DB.
+
 ### 27th November 2026
 
 - Can edit the description of a task, which will persist

@@ -26,6 +26,7 @@ interface Props {
   categories: CategoryDB[]
   createCategory: (arg0: string) => void
   addCategory: (arg0: string, arg1: string) => void
+  addCategories: (arg0: CategoryDB[]) => void
 }
 
 const AddCategoryDialog = ({
@@ -34,24 +35,16 @@ const AddCategoryDialog = ({
   categories,
   createCategory,
   addCategory,
+  addCategories,
 }: Props) => {
   const [categoryInput, setCategoryInput] = useState<string>("")
-
-  // const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"]
-  // const frameworks = [
-  //   { id: 1, name: "Next.js" },
-  //   { id: 2, name: "SvelteKit" },
-  //   { id: 3, name: "Nuxt.js" },
-  //   { id: 4, name: "Remix" },
-  //   { id: 5, name: "Astro" },
   // ]
   const anchor = useComboboxAnchor()
-  console.log("CATEGORIES")
-  console.log(categories)
 
-  // const [selectedFrameworks, setSelectedFrameworks] = useState<string[]>([
-  //   categories[0].name,
-  // ])
+  const [selectedCategories, setSelectedCategories] = useState<CategoryDB[]>([])
+
+  // console.log("SELECTED CATEGORIES")
+  // console.log(selectedCategories)
 
   return (
     <Dialog open={isAddCategoryOpen} onOpenChange={setIsAddCategoryOpen}>
@@ -59,78 +52,40 @@ const AddCategoryDialog = ({
         <DialogHeader>
           <DialogTitle>Add Category</DialogTitle>
         </DialogHeader>
-        {/* <Combobox
-          multiple
-          autoHighlight
-          items={categories}
-          value={selectedFrameworks}
-          onValueChange={setSelectedFrameworks}
-        >
-          <ComboboxChips ref={anchor} className="w-full max-w-xs">
-            <ComboboxValue>
-              {(values) => (
-                <>
-                  {console.log(values)}
-                  {values.map((value: string) => (
-                    <ComboboxChip key={value}>{value}</ComboboxChip>
-                  ))}
-                  <ComboboxChipsInput />
-                </>
-              )}
-            </ComboboxValue>
-          </ComboboxChips>
-          <ComboboxContent anchor={anchor}>
-            <ComboboxEmpty>No items found.</ComboboxEmpty>
-            <ComboboxList>
-              {(item) => {
-                console.log(item)
-                return (
-                  <ComboboxItem key={item.name} value={item.name}>
+        <div className="flex gap-3">
+          <Combobox
+            multiple
+            autoHighlight
+            items={categories}
+            value={selectedCategories}
+            onValueChange={setSelectedCategories}
+            defaultValue={categories.length > 0 ? [categories[0].id] : []}
+          >
+            <ComboboxChips ref={anchor} className="w-full max-w-xs">
+              <ComboboxValue>
+                {(values) => (
+                  <>
+                    {values.map((value: CategoryDB) => (
+                      <ComboboxChip key={value.id}>{value.name}</ComboboxChip>
+                    ))}
+                    <ComboboxChipsInput />
+                  </>
+                )}
+              </ComboboxValue>
+            </ComboboxChips>
+            <ComboboxContent anchor={anchor}>
+              <ComboboxEmpty>No items found.</ComboboxEmpty>
+              <ComboboxList>
+                {(item) => (
+                  <ComboboxItem key={item.id} value={item}>
                     {item.name}
                   </ComboboxItem>
-                )
-              }}
-            </ComboboxList>
-          </ComboboxContent>
-        </Combobox> */}
-        {/* <Combobox
-          multiple
-          autoHighlight
-          items={categories}
-          defaultValue={[categories[0].id]}
-        >
-          <ComboboxChips ref={anchor} className="w-full max-w-xs">
-            <ComboboxValue>
-              {(values) => (
-                <>
-                  {values.map((value: CategoryDB) => (
-                    <ComboboxChip key={value.id}>{value.name}</ComboboxChip>
-                  ))}
-                  <ComboboxChipsInput />
-                </>
-              )}
-            </ComboboxValue>
-          </ComboboxChips>
-          <ComboboxContent anchor={anchor}>
-            <ComboboxEmpty>No items found.</ComboboxEmpty>
-            <ComboboxList>
-              {(item) => (
-                <ComboboxItem key={item.id} value={item.id}>
-                  {item.name}
-                </ComboboxItem>
-              )}
-            </ComboboxList>
-          </ComboboxContent>
-        </Combobox> */}
-        {/* {categories.map((category) => (
-          <Card
-            onClick={() => addCategory(category.id, category.name)}
-            className={`cursor-pointer bg-mist-${category.isAdded ? "800" : "900"}`}
-            key={category.id}
-          >
-            <CardContent className="">{category.name}</CardContent>
-          </Card>
-        ))}
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+          <Button onClick={() => addCategories(selectedCategories)}>Add</Button>
+        </div>
         <FieldGroup>
           <Field>
             <Label htmlFor="name">Name</Label>
@@ -154,7 +109,7 @@ const AddCategoryDialog = ({
             </div>
           </Field>
           <Button onClick={() => {}}>Create</Button>
-        </FieldGroup> */}
+        </FieldGroup>
       </DialogContent>
     </Dialog>
   )
