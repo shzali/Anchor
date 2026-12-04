@@ -334,11 +334,11 @@ const Main = () => {
   const createCategory = async (newCategoryName: string) => {
     try {
       const newCategory: CategoryDB = { id: uuidv4(), name: newCategoryName }
-      const res = await axios.post(`/api/categories`, newCategory)
+      const res = await axios.post(`/api/categories`, { newCategory, date })
       if (res.status === 200) {
         console.log("CREATED!")
         // setCategories([...allCategories, newCategory])
-        setAllCategories([...allCategories, { ...newCategory, isAdded: false }])
+        setAllCategories([...allCategories, { ...newCategory, isAdded: true }])
       }
     } catch (err) {
       console.error(err)
@@ -346,7 +346,7 @@ const Main = () => {
   }
 
   // Add already-created categories to the day
-  const addCategories = async (selectedCategories: CategoryDB[]) => {
+  const updateCategories = async (selectedCategories: CategoryDB[]) => {
     selectedCategories = selectedCategories.map((cat) => ({
       ...cat,
       isAdded: true,
@@ -448,7 +448,7 @@ const Main = () => {
           setTaskInput={setTaskInput}
           updateTask={updateTask}
         />
-        {/* <EditTaskDialog
+        {/* <EditTaskDialog 
           isEditDialogOpen={isEditDialogOpen}
           setIsEditDialogOpen={setIsEditDialogOpen}
           setTaskInput={setTaskInput}
@@ -462,7 +462,7 @@ const Main = () => {
           allCategories={allCategories}
           createCategory={createCategory}
           addCategory={addCategory}
-          addCategories={addCategories}
+          updateCategories={updateCategories}
         />
         <Button
           className="self-start"

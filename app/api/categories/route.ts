@@ -45,11 +45,28 @@ export const PUT = async (req: Request) => {
 export const POST = async (req: Request) => {
   try {
     const body = await req.json()
-    // body is of the format: {id: string, name: string}
     console.log("BODY--")
     console.log(body)
+    const newCategory = body.newCategory
+    const date = body.date
+    // con
+    await prisma.day.upsert({
+      where: {
+        date,
+      },
+      update: {},
+      create: {
+        date: date,
+      },
+    })
     await prisma.category.create({
-      data: body,
+      data: newCategory,
+    })
+    await prisma.categoryDay.create({
+      data: {
+        dayDate: new Date(date),
+        categoryId: newCategory.id,
+      },
     })
     return Response.json({ status: 200 })
   } catch (err) {

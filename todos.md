@@ -1,8 +1,7 @@
 ### Features
 
-- When 'add category' is clicked, all added categories should be displayed in the combobox
-- When a new category is created, it should automatically be added within the combobox
 - Removing a category from the combobox should visually remove the category but not delete the tasks
+- authentication
 
 ### General
 

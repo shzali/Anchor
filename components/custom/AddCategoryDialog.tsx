@@ -27,7 +27,7 @@ interface Props {
   allCategories: CategoryDB[]
   createCategory: (arg0: string) => void
   addCategory: (arg0: string, arg1: string) => void
-  addCategories: (arg0: CategoryDB[]) => void
+  updateCategories: (arg0: CategoryDB[]) => void
 }
 
 const AddCategoryDialog = ({
@@ -37,7 +37,7 @@ const AddCategoryDialog = ({
   allCategories,
   createCategory,
   addCategory,
-  addCategories,
+  updateCategories,
 }: Props) => {
   const [categoryInput, setCategoryInput] = useState<string>("")
   // ]
@@ -47,7 +47,7 @@ const AddCategoryDialog = ({
 
   useEffect(() => {
     setSelectedCategories(allCategories.filter((category) => category.isAdded))
-  }, [allCategories])
+  }, [allCategories, isAddCategoryOpen])
 
   return (
     <Dialog open={isAddCategoryOpen} onOpenChange={setIsAddCategoryOpen}>
@@ -86,7 +86,9 @@ const AddCategoryDialog = ({
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
-          <Button onClick={() => addCategories(selectedCategories)}>Add</Button>
+          <Button onClick={() => updateCategories(selectedCategories)}>
+            Update
+          </Button>
         </div>
         <FieldGroup>
           <Field>
@@ -110,7 +112,6 @@ const AddCategoryDialog = ({
               </Button>
             </div>
           </Field>
-          <Button onClick={() => {}}>Create</Button>
         </FieldGroup>
       </DialogContent>
     </Dialog>

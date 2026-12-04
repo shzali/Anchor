@@ -1,6 +1,8 @@
 ### 4th December 2026
 
 - When 'Add Category' is clicked, the combobox will automatically be prepopulated with the categories that have already been added, if any.
+- Creating a category will automatically add it to the combobox.
+- If the combobox has been edited, but the user exits the dialog without updating, then the combobox will be reset to the categories that are present.
 
 ### 30th November 2026
 
