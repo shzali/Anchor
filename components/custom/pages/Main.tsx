@@ -458,7 +458,8 @@ const Main = () => {
         <AddCategoryDialog
           isAddCategoryOpen={isAddCategoryOpen}
           setIsAddCategoryOpen={setIsAddCategoryOpen}
-          categories={allCategories}
+          categories={categories}
+          allCategories={allCategories}
           createCategory={createCategory}
           addCategory={addCategory}
           addCategories={addCategories}

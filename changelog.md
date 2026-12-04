@@ -1,3 +1,7 @@
+### 4th December 2026
+
+- When 'Add Category' is clicked, the combobox will automatically be prepopulated with the categories that have already been added, if any.
+
 ### 30th November 2026
 
 - A combobox is used to add categories (removing categories not yet implemented).

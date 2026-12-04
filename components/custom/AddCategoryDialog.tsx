@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "../ui/button"
 import { Card, CardContent } from "../ui/card"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog"
@@ -24,6 +24,7 @@ interface Props {
   isAddCategoryOpen: boolean
   setIsAddCategoryOpen: (arg0: boolean) => void
   categories: CategoryDB[]
+  allCategories: CategoryDB[]
   createCategory: (arg0: string) => void
   addCategory: (arg0: string, arg1: string) => void
   addCategories: (arg0: CategoryDB[]) => void
@@ -33,6 +34,7 @@ const AddCategoryDialog = ({
   isAddCategoryOpen,
   setIsAddCategoryOpen,
   categories,
+  allCategories,
   createCategory,
   addCategory,
   addCategories,
@@ -43,8 +45,9 @@ const AddCategoryDialog = ({
 
   const [selectedCategories, setSelectedCategories] = useState<CategoryDB[]>([])
 
-  // console.log("SELECTED CATEGORIES")
-  // console.log(selectedCategories)
+  useEffect(() => {
+    setSelectedCategories(allCategories.filter((category) => category.isAdded))
+  }, [allCategories])
 
   return (
     <Dialog open={isAddCategoryOpen} onOpenChange={setIsAddCategoryOpen}>
@@ -56,10 +59,9 @@ const AddCategoryDialog = ({
           <Combobox
             multiple
             autoHighlight
-            items={categories}
+            items={allCategories}
             value={selectedCategories}
             onValueChange={setSelectedCategories}
-            defaultValue={categories.length > 0 ? [categories[0].id] : []}
           >
             <ComboboxChips ref={anchor} className="w-full max-w-xs">
               <ComboboxValue>

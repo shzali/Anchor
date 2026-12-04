@@ -17,8 +17,6 @@ export const PUT = async (req: Request) => {
     const body = await req.json()
     const categories = body.categories
     const date = body.date
-    console.log("--- IN PUT ---")
-    console.log(body)
     const d = await prisma.day.upsert({
       where: {
         date,
