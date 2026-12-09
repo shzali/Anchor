@@ -12,10 +12,24 @@ datasource db {
   provider = "postgresql"
 }
 
+model User {
+  id String @id @default(uuid())
+  username String
+  email String
+  password String
+
+  days Day[]
+  tasks Task[]
+  categories Category[]
+}
+
 model Day {
   date       DateTime      @id @unique @db.Date
   categories CategoryDay[]
   tasks      Task[]
+
+  userId String
+  user User @relation(fields: [userId], references: [id])
 }
 
 model Task {
@@ -28,6 +42,9 @@ model Task {
 
   category   Category @relation(fields: [categoryId], references: [id])
   categoryId String
+
+  userId String
+  user User @relation(fields: [userId], references: [id])
 }
 
 model Category {
@@ -36,6 +53,9 @@ model Category {
   tasks Task[]
 
   days CategoryDay[]
+
+  userId String
+  user User @relation(fields: [userId], references: [id])
 }
 
 model CategoryDay {

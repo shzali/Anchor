@@ -1,3 +1,8 @@
+### 9th December 2026
+
+- Two new routes: /login and /signup
+- A functioning signin/signup system (but does not yet have validation)
+
 ### 4th December 2026
 
 - When 'Add Category' is clicked, the combobox will automatically be prepopulated with the categories that have already been added, if any.
