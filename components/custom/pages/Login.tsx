@@ -54,7 +54,12 @@ const Login = () => {
           {/* <LogInButton /> */}
           <Button onClick={handleSignin}>Log In</Button>
         </FieldGroup>
-        <Button variant="secondary">I don't have an account</Button>
+        <Button
+          variant="secondary"
+          onClick={() => redirect("/signup", RedirectType.replace)}
+        >
+          I don't have an account
+        </Button>
       </div>
     </div>
   )

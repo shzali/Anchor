@@ -1,3 +1,7 @@
+### 10th December 2026
+
+- Added a functioning 'log out' button.
+
 ### 9th December 2026
 
 - Two new routes: /login and /signup

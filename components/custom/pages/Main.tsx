@@ -16,6 +16,8 @@ import CategoryDB from "@/lib/types/categoryDB"
 import { Card, CardContent } from "@/components/ui/card"
 import TaskInput from "@/lib/types/taskInput"
 import TaskType from "@/lib/types/task"
+import { auth } from "@/auth"
+import MenuBar from "../MenuBar"
 
 interface TaskDB {
   id: string
@@ -25,7 +27,7 @@ interface TaskDB {
   categoryId: string
 }
 
-const Main = () => {
+const Main = ({ session }) => {
   const [date, setDate] = useState(new Date())
   // 'categoryId' holds the id of the category for which the task is being added.
   // 'taskId' is used only when editing a task. It is not needed when adding a new task.
@@ -35,6 +37,9 @@ const Main = () => {
     description: "",
     status: "PENDING",
   })
+
+  console.log("SESSION FROM MAIN")
+  console.log(session)
   const [isNewDialogOpen, setIsNewDialogOpen] = useState(false)
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
   const [isAddCategoryOpen, setIsAddCategoryOpen] = useState(false)
@@ -427,6 +432,7 @@ const Main = () => {
 
   return (
     <div className="mx-auto max-w-2xl">
+      <MenuBar />
       <div className="flex min-h-screen flex-col gap-5 p-6">
         <DateNavigation date={date} changeDate={changeDate} />
         {/* <Button className="self-start" variant="secondary" onClick={saveData}>

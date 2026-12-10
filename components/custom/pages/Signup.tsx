@@ -85,7 +85,12 @@ const SignUp = () => {
           </Field>
           <Button onClick={createAccount}>Register</Button>
         </FieldGroup>
-        <Button variant="secondary">I already have an account</Button>
+        <Button
+          variant="secondary"
+          onClick={() => redirect("/login", RedirectType.replace)}
+        >
+          I already have an account
+        </Button>
       </div>
     </div>
   )
