@@ -27,7 +27,7 @@ interface TaskDB {
   categoryId: string
 }
 
-const Main = ({ session }) => {
+const Main = () => {
   const [date, setDate] = useState(new Date())
   // 'categoryId' holds the id of the category for which the task is being added.
   // 'taskId' is used only when editing a task. It is not needed when adding a new task.
@@ -38,8 +38,6 @@ const Main = ({ session }) => {
     status: "PENDING",
   })
 
-  console.log("SESSION FROM MAIN")
-  console.log(session)
   const [isNewDialogOpen, setIsNewDialogOpen] = useState(false)
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
   const [isAddCategoryOpen, setIsAddCategoryOpen] = useState(false)

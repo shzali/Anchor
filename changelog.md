@@ -1,6 +1,7 @@
 ### 10th December 2026
 
 - Added a functioning 'log out' button.
+- Session data placed in React Context, to easily access session data anywhere in the code.
 
 ### 9th December 2026
 
