@@ -1,3 +1,7 @@
+### 11th December 2026
+
+- Added spinners to login and logout buttons when they are clicked.
+
 ### 10th December 2026
 
 - Added a functioning 'log out' button.

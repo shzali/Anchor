@@ -5,6 +5,7 @@ import { saltAndHashPassword } from "./lib/utils"
 import { prisma } from "./client"
 import { ZodError } from "zod"
 import bcrypt from "bcryptjs"
+import { JWT } from "next-auth/jwt"
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   pages: {
@@ -46,6 +47,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           }
 
           console.log("5")
+          console.log(user)
           const isValid = await bcrypt.compare(password, user.password)
           console.log("6")
 
@@ -60,6 +62,18 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             return null
           }
         }
+      },
+      callbacks: {
+        jwt({ token, user }) {
+          if (user) {
+            token.id = user.id
+          }
+          return token
+        },
+        session({ session, token }) {
+          session.user.id = token.id
+          return session
+        },
       },
     }),
   ],

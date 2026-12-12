@@ -9,9 +9,11 @@ import { signIn } from "next-auth/react"
 import { useState } from "react"
 import LogInButton from "../LogInButton"
 import { redirect, RedirectType, useSearchParams } from "next/navigation"
+import { Spinner } from "@/components/ui/spinner"
 
 const Login = () => {
   const [input, setInput] = useState({ email: "", password: "" })
+  const [isLoggingIn, setIsLoggingIn] = useState(false)
 
   const searchParams = useSearchParams()
   const hasRegistered = searchParams.get("registered")
@@ -52,7 +54,22 @@ const Login = () => {
             />
           </Field>
           {/* <LogInButton /> */}
-          <Button onClick={handleSignin}>Log In</Button>
+          <Button
+            disabled={isLoggingIn}
+            onClick={() => {
+              setIsLoggingIn(true)
+              handleSignin()
+            }}
+          >
+            {isLoggingIn ? (
+              <>
+                <Spinner />
+                Logging in...
+              </>
+            ) : (
+              "Log In"
+            )}
+          </Button>
         </FieldGroup>
         <Button
           variant="secondary"
