@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useContext, useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { v4 as uuidv4 } from "uuid"
 import Task from "@/components/custom/Task"
@@ -18,6 +18,7 @@ import TaskInput from "@/lib/types/taskInput"
 import TaskType from "@/lib/types/task"
 import { auth } from "@/auth"
 import MenuBar from "../MenuBar"
+import { SessionContext } from "@/context/sessionContext"
 
 interface TaskDB {
   id: string
@@ -28,6 +29,8 @@ interface TaskDB {
 }
 
 const Main = () => {
+  const session = useContext(SessionContext)
+
   const [date, setDate] = useState(new Date())
   // 'categoryId' holds the id of the category for which the task is being added.
   // 'taskId' is used only when editing a task. It is not needed when adding a new task.
@@ -41,69 +44,6 @@ const Main = () => {
   const [isNewDialogOpen, setIsNewDialogOpen] = useState(false)
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
   const [isAddCategoryOpen, setIsAddCategoryOpen] = useState(false)
-
-  // REDUNDANT
-  const [planner, setPlanner] = useState<Category[]>([
-    {
-      id: "fc6756b8-21d3-4185-a5d7-93fc062a4ad1",
-      name: "Project",
-      tasks: [
-        {
-          id: "e747c3c0-643a-4816-8da0-7a5a3650f57a",
-          description: "30 mins oihuiguighj iu ihuihuiohub oiuhoihukbhioh",
-          status: "pending",
-        },
-        {
-          id: "87216cb1-125d-4b73-a29d-fa7e39270d4c",
-          description: "30 mins",
-          status: "pending",
-        },
-      ],
-    },
-    {
-      id: "c145df6e-856d-4f1c-a350-7a4ac653dbfc",
-      name: "Jobs",
-      tasks: [
-        {
-          id: "16cd27de-d372-43c6-bedd-2a44623db52f",
-          description: "30 mins",
-          status: "pending",
-        },
-        {
-          id: "48179bca-186b-4004-b99f-d1be1dfe46c2",
-          description: "30 mins",
-          status: "complete",
-        },
-      ],
-    },
-    {
-      id: "bc321e4e-d240-4293-8d0f-cd48736a00c5",
-      name: "Personal Learning",
-      tasks: [
-        {
-          id: "090e0431-6469-404b-adbc-1ce8144b3b71",
-          description: "30 mins",
-          status: "incomplete",
-        },
-      ],
-    },
-    {
-      id: "5d5996f3-b171-450d-b00a-60a26390d9b2",
-      name: "Gym/Exercises",
-      tasks: [
-        {
-          id: "44b22a66-7582-4eec-bd5d-3c60b53457de",
-          description: "30 mins",
-          status: "partially complete",
-        },
-        {
-          id: "7f2b381f-e54d-442f-b1d9-cccb5f6b5e8e",
-          description: "30 mins",
-          status: "pending",
-        },
-      ],
-    },
-  ])
 
   // ---
 
@@ -125,7 +65,7 @@ const Main = () => {
 
   const getDayData = async () => {
     try {
-      const res = await axios.get(`/api/days/${date}`)
+      const res = await axios.get(`/api/days/${date}?userId=${session.user.id}`)
       if (res.status === 200) {
         if (Object.keys(res.data).length > 0) {
           const data = res.data
@@ -134,7 +74,9 @@ const Main = () => {
           setTasks(data.tasks)
 
           try {
-            const res = await axios.get(`/api/categories`)
+            const res = await axios.get(
+              `/api/categories?userId=${session.user.id}`
+            )
             if (res.status === 200) {
               const modifiedCategories = res.data.map(
                 (category: CategoryDB) => {
@@ -156,7 +98,9 @@ const Main = () => {
           setCategories([])
           setTasks([])
           try {
-            const res = await axios.get(`/api/categories`)
+            const res = await axios.get(
+              `/api/categories?userId=${session.user.id}`
+            )
             if (res.status === 200) {
               const modifiedCategories = res.data.map(
                 (category: CategoryDB) => {
@@ -190,11 +134,14 @@ const Main = () => {
 
   const saveData = async () => {
     try {
-      const res = await axios.put(`/api/days/${date}`, {
-        tasks,
-        categories,
-        allCategories,
-      })
+      const res = await axios.put(
+        `/api/days/${date}?userId=${session.user.id}`,
+        {
+          tasks,
+          categories,
+          allCategories,
+        }
+      )
     } catch (err) {
       console.error(err)
     }
@@ -246,7 +193,10 @@ const Main = () => {
     )
 
     try {
-      const res = await axios.put(`/api/tasks/bulk`, newTasks)
+      const res = await axios.put(
+        `/api/tasks/bulk?userId=${session.user.id}`,
+        newTasks
+      )
     } catch (err) {
       console.error(err)
     }
@@ -264,7 +214,7 @@ const Main = () => {
   const createTask = async (task: TaskType) => {
     try {
       task = { ...task, id: uuidv4(), status: "PENDING", dayDate: date }
-      const res = await axios.post("/api/tasks", task)
+      const res = await axios.post(`/api/tasks?userId=${session.user.id}`, task)
 
       if (res.status === 200 || res.status === 201) {
         setTasks([...tasks, task])
@@ -316,6 +266,7 @@ const Main = () => {
     if (t.categoryId !== "" && t.description !== "") {
       const updatedTasks = tasks.map((task) => {
         if (t.id == task.id) {
+          ;``
           return t
         }
         return task
@@ -328,7 +279,10 @@ const Main = () => {
 
   const updateTaskDB = async (task: ITask) => {
     try {
-      const res = await axios.put(`/api/tasks/${task.id}`, task)
+      const res = await axios.put(
+        `/api/tasks/${task.id}?userId=${session.user.id}`,
+        task
+      )
     } catch (err) {
       console.error(err)
     }
@@ -337,7 +291,10 @@ const Main = () => {
   const createCategory = async (newCategoryName: string) => {
     try {
       const newCategory: CategoryDB = { id: uuidv4(), name: newCategoryName }
-      const res = await axios.post(`/api/categories`, { newCategory, date })
+      const res = await axios.post(
+        `/api/categories?userId=${session.user.id}`,
+        { newCategory, date }
+      )
       if (res.status === 200) {
         console.log("CREATED!")
         // setCategories([...allCategories, newCategory])
@@ -368,7 +325,7 @@ const Main = () => {
     setAllCategories(allUpdatedCategories)
 
     try {
-      const res = await axios.put(`/api/categories`, {
+      const res = await axios.put(`/api/categories?userId=${session.user.id}`, {
         categories: selectedCategories,
         date,
       })
@@ -413,7 +370,9 @@ const Main = () => {
 
   const deleteTask = async (taskId: string) => {
     try {
-      const res = await axios.delete(`/api/tasks/${taskId}`)
+      const res = await axios.delete(
+        `/api/tasks/${taskId}?userId=${session.user.id}`
+      )
       if (res.status === 200) {
         const newTasks = tasks.filter((task) => task.id !== taskId)
         setTasks(newTasks)

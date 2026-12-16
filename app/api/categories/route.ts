@@ -1,8 +1,10 @@
 import { prisma } from "@/lib/prisma"
+import { NextRequest } from "next/server"
 
-export const GET = async (req: Request) => {
+export const GET = async (req: NextRequest) => {
   try {
-    let data = await prisma.category.findMany()
+    const userId = req.nextUrl.searchParams.get("userId")
+    let data = await prisma.category.findMany({ where: { userId: userId! } })
     if (!data) {
       data = []
     }
@@ -12,27 +14,40 @@ export const GET = async (req: Request) => {
   }
 }
 
-export const PUT = async (req: Request) => {
+export const PUT = async (req: NextRequest) => {
   try {
     const body = await req.json()
+    const userId = req.nextUrl.searchParams.get("userId") as string
     const categories = body.categories
-    const date = body.date
+    const date = new Date(body.date)
+
+    date.setUTCHours(0, 0, 0, 0)
+
     const d = await prisma.day.upsert({
       where: {
-        date,
+        date_userId: {
+          date,
+          userId,
+        },
       },
       update: {},
       create: {
-        date: date,
+        date,
+        userId,
       },
     })
+
+    console.log("d")
+    console.log(d)
     const result = await prisma.categoryDay.createMany({
       data: categories
         .filter((category) => category.isAdded)
         .map((category) => ({
           categoryId: category.id,
-          dayDate: new Date(date),
+          dayId: d.id,
+          userId,
         })),
+
       skipDuplicates: true,
     })
     return Response.json({ msg: "ok" }, { status: 200 })
@@ -42,30 +57,39 @@ export const PUT = async (req: Request) => {
   }
 }
 
-export const POST = async (req: Request) => {
+export const POST = async (req: NextRequest) => {
   try {
     const body = await req.json()
-    console.log("BODY--")
-    console.log(body)
+    const userId = req.nextUrl.searchParams.get("userId") as string
     const newCategory = body.newCategory
-    const date = body.date
-    // con
-    await prisma.day.upsert({
+    const date = new Date(body.date)
+
+    date.setUTCHours(0, 0, 0, 0)
+    console.log("BEFORE")
+    const a = await prisma.day.upsert({
       where: {
-        date,
+        date_userId: {
+          date,
+          userId,
+        },
       },
       update: {},
       create: {
-        date: date,
+        date,
+        userId,
       },
     })
+
+    console.log("-----a----")
+    console.log(a)
     await prisma.category.create({
-      data: newCategory,
+      data: { ...newCategory, userId },
     })
     await prisma.categoryDay.create({
       data: {
-        dayDate: new Date(date),
+        dayId: a.id,
         categoryId: newCategory.id,
+        userId,
       },
     })
     return Response.json({ status: 200 })

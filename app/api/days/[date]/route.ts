@@ -1,16 +1,20 @@
 import { Status } from "@/generated/prisma/enums"
 import { prisma } from "@/client"
 import { connect } from "http2"
+import { NextRequest } from "next/server"
 
 export const GET = async (
-  req: Request,
+  req: NextRequest,
   { params }: { params: Promise<{ date: string }> }
 ) => {
   try {
-    const date = (await params).date
+    let date: any = (await params).date
+    date = new Date(date)
+    date.setUTCHours(0, 0, 0, 0)
+    const userId = req.nextUrl.searchParams.get("userId")
 
     let data = await prisma.day.findFirst({
-      where: { date: new Date(date) },
+      where: { date, userId: userId as string },
       include: {
         categories: {
           include: {
@@ -52,17 +56,21 @@ export const GET = async (
 }
 
 export const POST = async (
-  req: Request,
+  req: NextRequest,
   { params }: { params: Promise<{ date: string }> }
 ) => {
   try {
-    const date = (await params).date
+    let date: any = (await params).date
+    date = new Date(date)
+    date.setUTCHours(0, 0, 0, 0)
+
+    const userId = req.nextUrl.searchParams.get("userId")
     const body = (await req.json()).planner
     // First it needs to find if the day already exists.
     // If it does then update it. Otherwise, create a new
     // day object in the database.
     let data = await prisma.day.findFirst({
-      where: { date: new Date(date) },
+      where: { date, userId: userId as string },
     })
 
     // if (!data) {
@@ -107,24 +115,25 @@ export const POST = async (
 }
 
 export const PUT = async (
-  req: Request,
+  req: NextRequest,
   { params }: { params: Promise<{ date: string }> }
 ) => {
   try {
-    const date = (await params).date
-    const body = await req.json()
+    let date: any = (await params).date
+    date = new Date(date)
+    date.setUTCHours(0, 0, 0, 0)
 
+    const body = await req.json()
+    const userId = req.nextUrl.searchParams.get("userId") as string
     console.log(body)
     const tasks = body.tasks
     const categories = body.categories
 
-    console.log("------")
-    console.log(date)
-
     // If no date was initially created, then we want to create it
     const dateFound = await prisma.day.findFirst({
       where: {
-        date: new Date(date),
+        date,
+        userId,
       },
     })
 
@@ -135,7 +144,8 @@ export const PUT = async (
           where: {
             id: task.id,
             // Having the date here may be redundant, but I still implemented it here to provide extra assurance
-            dayDate: new Date(date),
+            dayDate: date,
+            userId,
           },
         })
 
@@ -146,7 +156,8 @@ export const PUT = async (
           await prisma.task.update({
             where: {
               id: task.id,
-              dayDate: new Date(date),
+              dayDate: date,
+              userId,
             },
             data: {
               description: task.description,
@@ -162,10 +173,13 @@ export const PUT = async (
               description: task.description,
               status: task.status,
               day: {
-                connect: { date: new Date(date) },
+                connect: { date_userId: { date, userId } },
               },
               category: {
                 connect: { id: task.categoryId },
+              },
+              user: {
+                connect: { id: userId },
               },
             },
           })
@@ -176,7 +190,8 @@ export const PUT = async (
       console.log("CREATING DATE")
       await prisma.day.create({
         data: {
-          date: new Date(date),
+          date,
+          userId,
         },
       })
 
@@ -188,7 +203,7 @@ export const PUT = async (
 
       console.log("CREATING CATEGORIES 1")
       await prisma.category.createMany({
-        data: categories,
+        data: { ...categories, userId },
         skipDuplicates: true,
       })
 
@@ -199,12 +214,18 @@ export const PUT = async (
         await prisma.category.update({
           where: {
             id: cat.id,
+            userId,
           },
           data: {
             days: {
               create: {
                 day: {
-                  connect: { date: new Date(date) },
+                  connect: {
+                    date_userId: {
+                      date,
+                      userId,
+                    },
+                  },
                 },
               },
             },
@@ -214,7 +235,7 @@ export const PUT = async (
 
       console.log("CREATING TASKS")
       await prisma.task.createMany({
-        data: tasks,
+        data: { ...tasks, userId },
         skipDuplicates: true,
       })
     }

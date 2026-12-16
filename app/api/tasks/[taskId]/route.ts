@@ -1,15 +1,18 @@
 import { prisma } from "@/client"
+import { NextRequest } from "next/server"
 
 export const PUT = async (
-  req: Request,
+  req: NextRequest,
   { params }: { params: Promise<{ taskId: string }> }
 ) => {
   try {
     const taskId = (await params).taskId
+    const userId = req.nextUrl.searchParams.get("userId") as string
     const body = await req.json()
     await prisma.task.update({
       where: {
         id: taskId,
+        userId,
       },
       data: {
         description: body.description,
@@ -25,14 +28,16 @@ export const PUT = async (
 }
 
 export const DELETE = async (
-  req: Request,
+  req: NextRequest,
   { params }: { params: Promise<{ taskId: string }> }
 ) => {
   try {
     const taskId = (await params).taskId
+    const userId = req.nextUrl.searchParams.get("userId") as string
     await prisma.task.delete({
       where: {
         id: taskId,
+        userId,
       },
     })
 

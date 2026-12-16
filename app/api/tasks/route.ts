@@ -1,11 +1,16 @@
 import { prisma } from "@/client"
 import { Status } from "@/generated/prisma/enums"
+import { NextRequest } from "next/server"
 
-export const POST = async (req: Request) => {
+export const POST = async (req: NextRequest) => {
   try {
     // TODO - check for bad input
-
+    const userId = req.nextUrl.searchParams.get("userId") as string
     const body = await req.json()
+
+    const date = new Date(body.dayDate)
+
+    date.setUTCHours(0, 0, 0, 0)
 
     console.log("--BODY")
     console.log(body)
@@ -29,10 +34,13 @@ export const POST = async (req: Request) => {
         description: body.description,
         status: body.status,
         day: {
-          connect: { date: new Date(body.dayDate) },
+          connect: { date_userId: { date, userId } },
         },
         category: {
           connect: { id: body.categoryId },
+        },
+        user: {
+          connect: { id: userId },
         },
       },
     })
@@ -44,10 +52,14 @@ export const POST = async (req: Request) => {
   }
 }
 
-export const PUT = async (req: Request) => {
+export const PUT = async (req: NextRequest) => {
   try {
     // const date = (await params).date
     const body = await req.json()
+    const userId = req.nextUrl.searchParams.get("userId") as string
+    const date = new Date(body.date)
+
+    date.setUTCHours(0, 0, 0, 0)
     // console.log("------BODY")
     // console.log(body)
     console.log("----BODY")
@@ -57,10 +69,13 @@ export const PUT = async (req: Request) => {
         description: body.description,
         status: body.status,
         day: {
-          connect: { date: new Date(body.dayDate) },
+          connect: { date_userId: { date, userId } },
         },
         category: {
           connect: { id: body.categoryId },
+        },
+        user: {
+          connect: { id: userId },
         },
       },
     })

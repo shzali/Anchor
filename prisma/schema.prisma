@@ -21,15 +21,19 @@ model User {
   days Day[]
   tasks Task[]
   categories Category[]
+  categoryDays CategoryDay[]
 }
 
 model Day {
-  date       DateTime      @id @unique @db.Date
+  id String @id @default(uuid())
+  date       DateTime
   categories CategoryDay[]
   tasks      Task[]
 
   userId String
   user User @relation(fields: [userId], references: [id])
+
+  @@unique([date, userId])
 }
 
 model Task {
@@ -37,8 +41,8 @@ model Task {
   description String
   status      Status
 
-  day     Day      @relation(fields: [dayDate], references: [date])
-  dayDate DateTime @db.Date
+  day     Day      @relation(fields: [dayId], references: [id])
+  dayId String
 
   category   Category @relation(fields: [categoryId], references: [id])
   categoryId String
@@ -61,10 +65,13 @@ model Category {
 model CategoryDay {
   category   Category @relation(fields: [categoryId], references: [id])
   categoryId String
-  day        Day      @relation(fields: [dayDate], references: [date])
-  dayDate    DateTime @db.Date
+  day     Day      @relation(fields: [dayId], references: [id])
+  dayId String
 
-  @@id([categoryId, dayDate])
+  @@id([categoryId, dayId])
+
+  userId String
+  user User @relation(fields: [userId], references: [id])
 }
 
 enum Status {

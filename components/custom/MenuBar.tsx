@@ -15,7 +15,7 @@ const MenuBar = () => {
 
   return (
     <div className="flex justify-between bg-teal-950 pt-2 pr-4 pb-2 pl-4">
-      <p>Hello</p>
+      <p>Hello, {session.user.username}</p>
       <Button
         disabled={isLoggingOut}
         size="xs"

@@ -1,3 +1,7 @@
+### 16th December 2026
+
+- Application now (mostly) works with the added authentication. Users can only view their own data.
+
 ### 11th December 2026
 
 - Added spinners to login and logout buttons when they are clicked.
