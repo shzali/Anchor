@@ -1,3 +1,9 @@
+### 20th Decemober 2026
+
+- Added validation for signup fields (uses Zod)
+- Added testing for validation in signup api
+- Added error messages in signup fields if one or more fields is invalid
+
 ### 16th December 2026
 
 - Application now (mostly) works with the added authentication. Users can only view their own data.

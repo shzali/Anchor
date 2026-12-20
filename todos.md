@@ -1,10 +1,8 @@
 ### Features
 
 - Removing a category from the combobox should visually remove the category but not delete the tasks
-- authentication
 - validation for signin and signup
 - sessions
-- apis: ensure user id is added
 
 ### General
 

@@ -20,8 +20,9 @@ A simple to-do app won't suffice, because I need the app to provide weekly stati
 
 ## Other Packages
 
-- uuid
-- axios
+- uuid (generates unique IDs)
+- axios (alternative to 'fetch', which is easier to use)
+- zod (validation)
 
 ## Changelog
 
