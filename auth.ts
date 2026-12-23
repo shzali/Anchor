@@ -67,6 +67,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   ],
   callbacks: {
     jwt({ token, user }) {
+      console.log("JWT CALLBACK")
+      console.log("USER:", user)
+      console.log("TOKEN:", token)
+
       if (user) {
         token.id = user.id
         token.username = user.username
@@ -74,6 +78,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       return token
     },
     session({ session, token }) {
+      console.log("SESSION CALLBACK")
+      console.log("TOKEN:", token)
       session.user.id = token.id
       session.user.username = token.username
       return session

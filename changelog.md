@@ -1,8 +1,13 @@
+### 23rd December 2026
+
+- Added validation for login fields (uses Zod)
+- Added error messages in login fields if one or more fields are missing
+
 ### 20th Decemober 2026
 
 - Added validation for signup fields (uses Zod)
 - Added testing for validation in signup api
-- Added error messages in signup fields if one or more fields is invalid
+- Added error messages in signup fields if one or more fields are invalid
 
 ### 16th December 2026
 

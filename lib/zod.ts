@@ -27,3 +27,8 @@ export const signUpSchema = z
     message: "Passwords do not match",
     path: ["confPassword"],
   })
+
+export const loginSchema = z.object({
+  email: z.string().min(1, { message: "Enter a username" }),
+  password: z.string().min(1, { message: "Enter a password" }),
+})
