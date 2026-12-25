@@ -1,3 +1,7 @@
+### 25th December 2026
+
+- Added a progress bar which fills as tasks are set to COMPLETE.
+
 ### 23rd December 2026
 
 - Added validation for login fields (uses Zod)

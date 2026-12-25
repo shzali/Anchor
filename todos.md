@@ -1,8 +1,8 @@
 ### Features
 
+- A spinner showing the percentage of completed tasks
+- View statistics on previous tasks
 - Removing a category from the combobox should visually remove the category but not delete the tasks
-- validation for signin and signup
-- sessions
 
 ### General
 

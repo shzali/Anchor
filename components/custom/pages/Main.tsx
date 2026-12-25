@@ -19,6 +19,8 @@ import TaskType from "@/lib/types/task"
 import { auth } from "@/auth"
 import MenuBar from "../MenuBar"
 import { SessionContext } from "@/context/sessionContext"
+import { Spinner } from "@/components/ui/spinner"
+import { Progress } from "@/components/ui/progress"
 
 interface TaskDB {
   id: string
@@ -145,6 +147,16 @@ const Main = () => {
     } catch (err) {
       console.error(err)
     }
+  }
+
+  const calculateCompletedTasksPercentage = () => {
+    const totalTasks = tasks.length
+    // Get the number of tasks that have their status as COMPLETE
+    const completedTasks = tasks.reduce(
+      (acc, curr) => (curr.status === "COMPLETE" ? acc + 1 : acc),
+      0
+    )
+    return (completedTasks / totalTasks) * 100
   }
 
   const changeTaskStatus = (taskId: string) => {
@@ -427,6 +439,13 @@ const Main = () => {
           addCategory={addCategory}
           updateCategories={updateCategories}
         />
+        {tasks.length === 0 ? (
+          <p className="text-sm text-gray-500">
+            You don't have any tasks set for today.
+          </p>
+        ) : (
+          <Progress value={calculateCompletedTasksPercentage()} />
+        )}
         <Button
           className="self-start"
           variant="outline"
