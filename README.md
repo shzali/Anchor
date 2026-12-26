@@ -2,6 +2,8 @@
 
 This is my personal planner for keeping track of my tasks throughout the day.
 
+[Live Demo](https://anchorshzali.netlify.app/login)
+
 ## Motivation
 
 For several months, I've been using Excel to plan my daily tasks. Although it works, the spreadsheet would become messy because I would often add comments around the tasks. This was made worse by the cells becoming larger as a result of long content in a cell above or below in the same column.
