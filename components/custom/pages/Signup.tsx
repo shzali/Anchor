@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import axios from "axios"
 import { useState } from "react"
-import { redirect, RedirectType } from "next/navigation"
+import { useRouter } from "next/navigation"
 import signupInput from "@/lib/types/signupInput"
 import { InfoIcon } from "lucide-react"
 import {
@@ -25,6 +25,7 @@ interface ErrorObject {
 }
 
 const SignUp = () => {
+  const router = useRouter()
   const [input, setInput] = useState<signupInput>({
     username: "",
     email: "",
@@ -79,7 +80,7 @@ const SignUp = () => {
     }
 
     if (success) {
-      redirect("/login?registered=true", RedirectType.push)
+      router.push("/login?registered=true")
     }
   }
 
@@ -183,10 +184,7 @@ const SignUp = () => {
           </Field>
           <Button onClick={createAccount}>Register</Button>
         </FieldGroup>
-        <Button
-          variant="secondary"
-          onClick={() => redirect("/login", RedirectType.replace)}
-        >
+        <Button variant="secondary" onClick={() => router.replace("/login")}>
           I already have an account
         </Button>
       </div>

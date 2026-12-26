@@ -1,7 +1,6 @@
 import { auth, signOut } from "@/auth"
 import Main from "@/components/custom/pages/Main"
 import SessionProvider from "@/providers/SessionProvider"
-import { redirect, RedirectType } from "next/navigation"
 
 const Home = async () => {
   return (

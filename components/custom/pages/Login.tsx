@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label"
 import { signIn } from "next-auth/react"
 import { useState } from "react"
 import LogInButton from "../LogInButton"
-import { redirect, RedirectType, useSearchParams } from "next/navigation"
+import { useSearchParams, useRouter } from "next/navigation"
 import { Spinner } from "@/components/ui/spinner"
 import axios from "axios"
 import {
@@ -21,6 +21,7 @@ import { InfoIcon } from "lucide-react"
 const Login = () => {
   const [input, setInput] = useState({ email: "", password: "" })
   const [isLoggingIn, setIsLoggingIn] = useState(false)
+  const router = useRouter()
 
   const [errorMessages, setErrorMessages] = useState({
     email: [],
@@ -59,7 +60,7 @@ const Login = () => {
     }
 
     if (success) {
-      redirect("/", RedirectType.replace)
+      router.replace("/")
     }
   }
 
@@ -139,10 +140,7 @@ const Login = () => {
             )}
           </Button>
         </FieldGroup>
-        <Button
-          variant="secondary"
-          onClick={() => redirect("/signup", RedirectType.replace)}
-        >
+        <Button variant="secondary" onClick={() => router.replace("/signup")}>
           I don't have an account
         </Button>
       </div>
